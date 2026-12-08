@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The two cyclic neighbors differ for L ≥ 3. Feasibility explicitly excludes L=0, 1, and 2.",
+      "clause": "cycle-domain",
+      "conclusion": "The position type represents exactly four disjoint directed L-cycles.",
+      "definitions": "The first coordinate selects the component. The second is taken cyclically modulo L.",
+      "dependencies": "Mathlib Fin and the fixed WeightedSum.cycles correspondence.",
+      "hypotheses": "Each component is a simple directed cycle, so L ≥ 3, as also required by feasibleLengths.",
+      "nonvacuity": "The edgeless base on labels 1 through 5 and four cyclic offset rows (1,3,2,6,4), (5,10,9,8,14), (7,13,12,11,16), and (15,19,18,20,17) give a 25-vertex oriented graph with 40 arcs. At each magnitude 1 through 5, both signed classes contain two vertices with actual label sum 31. Every vertex has weight zero.",
+      "quantifiers": "Fix four components. The admissible common lengths range over all natural L ≥ 3.",
+      "scope_and_credit": "Aceska, Lort, Ripperger and Wilcher, arXiv:2611.10196v1. Question 1.10 only at four cycles and five attachment vertices. See the bilingual reading for prior results.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edgeless base supports each n. The attachment condition itself forces n≥5.",
+      "clause": "base-and-ornament-labels",
+      "conclusion": "The translation yields exactly the consecutive high labels without overlap with the base.",
+      "definitions": "Translate the offset interval [1,4L] by n. The base labels are [1,n].",
+      "dependencies": "Mathlib Set.BijOn and Fintype.card. The fixed correspondence permits an edgeless base for each n.",
+      "hypotheses": "The base is finite, simple and oriented with a consecutive DDM labeling.",
+      "nonvacuity": "The edgeless base on labels 1 through 5 and four cyclic offset rows (1,3,2,6,4), (5,10,9,8,14), (7,13,12,11,16), and (15,19,18,20,17) give a 25-vertex oriented graph with 40 arcs. At each magnitude 1 through 5, both signed classes contain two vertices with actual label sum 31. Every vertex has weight zero.",
+      "quantifiers": "Existentially choose a natural base order n and a bijective assignment of all cycle labels.",
+      "scope_and_credit": "Aceska, Lort, Ripperger and Wilcher, arXiv:2611.10196v1. Question 1.10 only at four cycles and five attachment vertices. See the bilingual reading for prior results.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For L≥3 the neighbors are distinct and injective labels give a nonzero weight.",
+      "clause": "signed-weight",
+      "conclusion": "Their difference cancels n and gives exactly the signed internal weight.",
+      "definitions": "The cyclic predecessor is incoming and the cyclic successor is outgoing.",
+      "dependencies": "Definition 1.1 and WeightedSum.cycleWeight_eq_weight in the fixed upstream.",
+      "hypotheses": "Consecutive high labels all share the same shift n.",
+      "nonvacuity": "The edgeless base on labels 1 through 5 and four cyclic offset rows (1,3,2,6,4), (5,10,9,8,14), (7,13,12,11,16), and (15,19,18,20,17) give a 25-vertex oriented graph with 40 arcs. At each magnitude 1 through 5, both signed classes contain two vertices with actual label sum 31. Every vertex has weight zero.",
+      "quantifiers": "Evaluate the weight at every cycle position.",
+      "scope_and_credit": "Aceska, Lort, Ripperger and Wilcher, arXiv:2611.10196v1. Question 1.10 only at four cycles and five attachment vertices. See the bilingual reading for prior results.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Erasing zero matches the cross-arc rule. Injectivity and L≥3 already exclude zero weights.",
+      "clause": "attachment-labels",
+      "conclusion": "The cardinality of the image of the absolute values after erasing zero is exactly five.",
+      "definitions": "A nonzero absolute weight equals the label of its unique base vertex.",
+      "dependencies": "Definitions 1.4–1.5 and the fixed unshifted attachment correspondence.",
+      "hypotheses": "The base labeling is bijective and the weighted sum has shift zero.",
+      "nonvacuity": "The edgeless base on labels 1 through 5 and four cyclic offset rows (1,3,2,6,4), (5,10,9,8,14), (7,13,12,11,16), and (15,19,18,20,17) give a 25-vertex oriented graph with 40 arcs. At each magnitude 1 through 5, both signed classes contain two vertices with actual label sum 31. Every vertex has weight zero.",
+      "quantifiers": "Count the distinct base vertices incident to at least one cross arc.",
+      "scope_and_credit": "Aceska, Lort, Ripperger and Wilcher, arXiv:2611.10196v1. Question 1.10 only at four cycles and five attachment vertices. See the bilingual reading for prior results.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a base label outside the image both signed classes are empty. Each occurring class needs vertices on both sides because labels are positive.",
+      "clause": "attachment-and-balance",
+      "conclusion": "The difference of the two signed sums is the additional weight at the base vertex of label a.",
+      "definitions": "A positive weight adds a cycle-to-base arc and a negative weight adds a base-to-cycle arc. labelSum uses n+offset at every summand.",
+      "dependencies": "Definitions 1.4–1.5, Theorem 1.7 and WeightedSum.exists_cycleLabelAt_iff_attachment.",
+      "hypotheses": "The base has weight zero before joining and must preserve it after joining. Each cycle vertex weight is canceled by its cross arc.",
+      "nonvacuity": "The edgeless base on labels 1 through 5 and four cyclic offset rows (1,3,2,6,4), (5,10,9,8,14), (7,13,12,11,16), and (15,19,18,20,17) give a 25-vertex oriented graph with 40 arcs. At each magnitude 1 through 5, both signed classes contain two vertices with actual label sum 31. Every vertex has weight zero.",
+      "quantifiers": "For every occurring positive magnitude a, require availability and equality of both signed sums.",
+      "scope_and_credit": "Aceska, Lort, Ripperger and Wilcher, arXiv:2611.10196v1. Question 1.10 only at four cycles and five attachment vertices. See the bilingual reading for prior results.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Simple cycles start at length three. Five distinct labels require base order at least five. Five balanced classes need at least fifteen vertices, excluding length three. At length four, the opposite position reverses weight and forces even class sizes, so five classes need at least twenty vertices.",
+      "clause": "attained-minimum",
+      "conclusion": "The attained minimum is exactly five under the fixed parameters of Question 1.10.",
+      "definitions": "IsLeast is membership of 5 and the universal lower bound by 5.",
+      "dependencies": "The frozen proposition has only a Mathlib import. The independent proof adapter uses the fixed fourCycles_fiveNode_minimum.",
+      "hypotheses": "The feasible set has all the unshifted balance and attachment conditions.",
+      "nonvacuity": "The edgeless base on labels 1 through 5 and four cyclic offset rows (1,3,2,6,4), (5,10,9,8,14), (7,13,12,11,16), and (15,19,18,20,17) give a 25-vertex oriented graph with 40 arcs. At each magnitude 1 through 5, both signed classes contain two vertices with actual label sum 31. Every vertex has weight zero.",
+      "quantifiers": "Exhibit one feasible length-five ornament and quantify over every feasible length and its possible base.",
+      "scope_and_credit": "Aceska, Lort, Ripperger and Wilcher, arXiv:2611.10196v1. Question 1.10 only at four cycles and five attachment vertices. See the bilingual reading for prior results.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "06c3aa335bbc140f9020acb4232a66831c859529b4c5387c9ce2afeab1fa7b40",
+  "repository": "lean4human/L4H-20261208-091021-2431-DDMOGFourDirectedCyclesFiveAttachmentVerticesMinimumLength",
+  "reviewer_operation": "site-review-SE7OSo12swFhXmqwxakQkctF8dPQzGeSGMfOmDVzfMA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The proposition gives the numerical answer to the complete p=4, s=5 case of Question 1.10. The six anchors cover cycle number and common length, consecutive labels, directed weights, the exact number of sites, zero-shift balance at each active site, and the attained lower bound. The original manuscript and Lean target agree on these clauses. The earlier printed table endpoint concerns the background construction and is qualified in the credit above.",
+  "source_digest": "c56b7e9f089b8ec38f9a18be226b5ae33afcbf5754489624a557a740e676250e",
+  "target_id": "proposition"
+}

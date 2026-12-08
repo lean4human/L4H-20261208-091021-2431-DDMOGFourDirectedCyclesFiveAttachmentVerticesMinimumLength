@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A length $L\\ge 3$ is feasible if four vertex-disjoint directed cycles of common length $L$",
+      "id": "cycle-domain",
+      "lean_fragment": "abbrev FiveNodeFourCycles.Position (L : ℕ) := Fin 4 × Fin L",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cycles are disjoint from the base and are labeled bijectively by $n+1,\\ldots,n+4L$.",
+      "id": "base-and-ornament-labels",
+      "lean_fragment": "Set.BijOn offset Set.univ\n        (Set.Icc (1 : ℤ) (Fintype.card (FiveNodeFourCycles.Position L) : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the internal weight on a directed cycle is the predecessor label minus the successor label.",
+      "id": "signed-weight",
+      "lean_fragment": "offset (x.1, x.2 - 1) - offset (x.1, x.2 + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exactly five distinct base vertices must meet cross arcs.",
+      "id": "attachment-labels",
+      "lean_fragment": "(FiveNodeFourCycles.attachmentLabels offset).card = 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each $a$ the sums of the actual cycle labels in the classes of weights $+a$ and $-a$ agree.",
+      "id": "attachment-and-balance",
+      "lean_fragment": "a ≤ (n : ℤ) ∧\n          FiveNodeFourCycles.labelSum n offset a = FiveNodeFourCycles.labelSum n offset (-a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exhibit feasibility at $L=5$ and show that every feasible $L$ satisfies $L\\ge 5$.",
+      "id": "attained-minimum",
+      "lean_fragment": "IsLeast FiveNodeFourCycles.feasibleLengths 5",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-68e03d074da3f47ef20567ac9239c182341ba3eb",
+  "reading": {
+    "en": {
+      "contribution": "Four pentagons attain the least length five. Balanced signed classes exclude four triangles, and the sign reversal at opposite positions excludes four squares.",
+      "credit": "Roza Aceska, McKailyn Lort, Allison Ripperger and Zach Wilcher posed Question 1.10 in arXiv:2611.10196v1 (2026). Its Theorem 1.6 and Table 1 reproduce the five-site construction of Aceska, Lort and Ripperger, arXiv:2606.16001v3, Theorem 2.1 and §3. The printed table lists an upper endpoint n+3, while the stated §3 construction requires n ≥ L−2, yielding 7 ≤ L ≤ n+2 for the listed labels. At L=n+3 the listed label L−2 would be n+1. The earlier Lemma 2.2 obtains L≥s under its universal-size argument with fixed offsets. TrureTuring fourCycles_fiveNode_minimum at 319003fd4fb142c40fd66dcc33ac1295944461b1 gives the attaining length five and a lower bound for every individually feasible labeled base.",
+      "motivation": "Question 1.10 asks how short the common cycle length can be when the number of directed cycles and attachment vertices are prescribed. This case fixes four cycles and five attachment vertices.",
+      "statement": "In Question 1.10 take $p=4$ and $s=5$. A length $L\\ge 3$ is feasible if four vertex-disjoint directed cycles of common length $L$ form an ornament with exactly five attachment vertices on some finite difference distance magic oriented base. Prove that the least feasible length is $5$: exhibit feasibility at $L=5$ and show that every feasible $L$ satisfies $L\\ge 5$.",
+      "title": "Minimum common length of four directed cycles with five attachment vertices"
+    },
+    "zh": {
+      "contribution": "四个五边形达到最小环长五。正负权重类的标号和须平衡，由此排除四个三角形。四边形的对顶位置使权重变号，排除四个四边形。",
+      "credit": "Roza Aceska、McKailyn Lort、Allison Ripperger 与 Zach Wilcher 在 arXiv:2611.10196v1（2026）提出问题 1.10。其定理 1.6 和表 1 转录了前三位作者 arXiv:2606.16001v3 的五连接点构造。表列上端点为 n+3，早期论文第 3 节的构造要求 n≥L−2，所列标号实际支持 7≤L≤n+2。在端点 L=n+3，所需底图标号 L−2 等于 n+1。早期引理 2.2 用同一组偏移适用于各底图阶的条件得到 L≥s。TrureTuring 固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 的 fourCycles_fiveNode_minimum 给出 L=5 的见证及适用于每个可行底图的下界。",
+      "motivation": "问题 1.10 在有向循环数和连接点数给定时求最小共同环长。本题取四个循环和五个连接点。",
+      "statement": "在问题 1.10 中取 $p=4$ 和 $s=5$。若四个顶点互不相交、长度均为 $L\\ge 3$ 的有向循环能在某个有限差分距离魔术有向底图上构成恰有五个连接点的饰件，则称长度 $L$ 可行。证明最小可行长度为 $5$，即 $L=5$ 可行，且每个可行的 $L$ 均满足 $L\\ge 5$。",
+      "title": "四个有向循环构成五连接点饰件时的最小共同环长"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-091021-2431-DDMOGFourDirectedCyclesFiveAttachmentVerticesMinimumLength",
+  "review_scope": {
+    "boundary_cases": "Simple cycles start at length three. Five distinct labels require base order at least five. Five balanced classes need at least fifteen vertices, excluding length three. At length four, the opposite position reverses weight and forces even class sizes, so five classes need at least twenty vertices.",
+    "correspondence": {
+      "conclusion": "Length five is feasible, and every feasible length is at least five.",
+      "correspondence": "Reindex the cycles by Fin 4 × Fin L and subtract n from the labels. The sign of the internal weight determines the cross-arc direction and its absolute value selects the base vertex. The signed sums of the original labels must agree at every active base vertex. Every feasible offset labeling gives an ornament on an edgeless base of the same order.",
+      "definitions": "Definitions 1.1–1.2 specify the consecutive labels and DDM weight. Definitions 1.4–1.5 specify the unshifted cross arcs, high labels and attachment count.",
+      "hypotheses": "Four disjoint cycles at common length L≥3, five distinct attachments, and a finite simple oriented base with consecutive DDM labeling.",
+      "reviewer": "site-review-SE7OSo12swFhXmqwxakQkctF8dPQzGeSGMfOmDVzfMA",
+      "scope": "Question 1.10 specialized to p=4 and s=5 at shift zero. Nearby results in Questions 1.9 and 1.11 optimize other quantities. Corollaries 2.3 and 2.9 address p=4 at s=3 and s=4.",
+      "source_statement": "Aceska, Lort, Ripperger and Wilcher, arXiv:2611.10196v1, §1.2, Question 1.10 at p=4 and s=5."
+    },
+    "dependencies": "The target imports Mathlib. For the fixed TrureTuring proof, exists_cycleLabelAt_iff_attachment connects the two feasibility predicates, and fourCycles_fiveNode_minimum supplies both sides of IsLeast.",
+    "domains": "All finite simple oriented bases with consecutive positive labels, and all common directed-cycle lengths L≥3. Integer offsets and signed weights retain the original label interval and full signed sums.",
+    "nonvacuity": "The edgeless base on labels 1 through 5 and four cyclic offset rows (1,3,2,6,4), (5,10,9,8,14), (7,13,12,11,16), and (15,19,18,20,17) give a 25-vertex oriented graph with 40 arcs. At each magnitude 1 through 5, both signed classes contain two vertices with actual label sum 31. Every vertex has weight zero.",
+    "preparer": "site-publication-68e03d074da3f47ef20567ac9239c182341ba3eb",
+    "reviewer": "site-review-SE7OSo12swFhXmqwxakQkctF8dPQzGeSGMfOmDVzfMA",
+    "source_sha256": "c56b7e9f089b8ec38f9a18be226b5ae33afcbf5754489624a557a740e676250e",
+    "target_digest": "0bbe20cf621f1d44e35c85f9c2b67365643c48270d0c8b95435b12e64c01bb12"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roza Aceska",
+      "McKailyn Lort",
+      "Allison Ripperger",
+      "Zach Wilcher"
+    ],
+    "locator": "arXiv:2611.10196v1, §1.2, Question 1.10 at p = 4 and s = 5, with the unshifted weighted sum of Definitions 1.4–1.5.",
+    "path": "README.md",
+    "prior_credit": "Aceska, Lort, Ripperger and Wilcher pose Question 1.10. Their Theorem 1.6 and Table 1 credit Aceska, Lort and Ripperger with feasibility for 7 ≤ L ≤ n + 3 when p = 4 and s = 5, with attachment labels 1, 2, 3, L − 3, L − 2. Corollaries 2.3 and 2.9 give exact minima at three and four attachment vertices, respectively, with four cycles. At the fixed TrureTuring revision, fourCycles_fiveNode_minimum supplies attainment at length 5 and the sharp lower bound at five attachment vertices. It also proves that length 5 works on every labeled finite oriented DDM base of order at least 5.",
+    "revision": "68e03d074da3f47ef20567ac9239c182341ba3eb",
+    "sha256": "c56b7e9f089b8ec38f9a18be226b5ae33afcbf5754489624a557a740e676250e"
+  },
+  "source_digest": "c56b7e9f089b8ec38f9a18be226b5ae33afcbf5754489624a557a740e676250e",
+  "sources": {
+    "README.md": {
+      "sha256": "c56b7e9f089b8ec38f9a18be226b5ae33afcbf5754489624a557a740e676250e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nabbrev FiveNodeFourCycles.Position (L : ℕ) := Fin 4 × Fin L\n\n/-- Adding the base order to each offset cancels in the internal cycle weight. -/\ndef FiveNodeFourCycles.weight {L : ℕ} [NeZero L]\n    (offset : FiveNodeFourCycles.Position L → ℤ) (x : FiveNodeFourCycles.Position L) : ℤ :=\n  offset (x.1, x.2 - 1) - offset (x.1, x.2 + 1)\n\n/-- The magnitude of a nonzero weight identifies the label of its attachment vertex. -/\ndef FiveNodeFourCycles.attachmentLabels {L : ℕ} [NeZero L]\n    (offset : FiveNodeFourCycles.Position L → ℤ) : Finset ℤ :=\n  (Finset.univ.image fun x => |FiveNodeFourCycles.weight offset x|).erase 0\n\n/-- Sum the actual ornament labels in the signed class of weight a. -/\ndef FiveNodeFourCycles.labelSum {L : ℕ} [NeZero L] (n : ℕ)\n    (offset : FiveNodeFourCycles.Position L → ℤ) (a : ℤ) : ℤ :=\n  ∑ x ∈ Finset.univ.filter (fun x => FiveNodeFourCycles.weight offset x = a),\n    ((n : ℤ) + offset x)\n\n/-- The signed balance conditions for four directed L-cycles with five attachment\nvertices under the unshifted weighted sum. An edgeless base realizes any such labeling. -/\ndef FiveNodeFourCycles.feasibleLengths : Set ℕ :=\n  {L | ∃ hL : 3 ≤ L, letI : NeZero L := ⟨by omega⟩\n    ∃ (n : ℕ) (offset : FiveNodeFourCycles.Position L → ℤ),\n      Set.BijOn offset Set.univ\n        (Set.Icc (1 : ℤ) (Fintype.card (FiveNodeFourCycles.Position L) : ℤ)) ∧\n      (FiveNodeFourCycles.attachmentLabels offset).card = 5 ∧\n      ∀ a ∈ FiveNodeFourCycles.attachmentLabels offset,\n        a ≤ (n : ℤ) ∧\n          FiveNodeFourCycles.labelSum n offset a = FiveNodeFourCycles.labelSum n offset (-a)}\n\n/-- Question 1.10 at p = 4 and s = 5, including attainment and the lower bound. -/\ndef wishpool_target_prop : Prop :=\n  IsLeast FiveNodeFourCycles.feasibleLengths 5\n",
+    "state": "preparing",
+    "target_digest": "0bbe20cf621f1d44e35c85f9c2b67365643c48270d0c8b95435b12e64c01bb12"
+  },
+  "target_id": "proposition"
+}
