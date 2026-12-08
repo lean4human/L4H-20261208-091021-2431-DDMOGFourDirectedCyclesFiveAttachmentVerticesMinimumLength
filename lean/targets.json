@@ -24,6 +24,30 @@
           "value": "确定四个循环分量在五个连接点实现平衡所需的最小共同环长。四个五边形达到下界，各正负权重类的标号和须平衡，这排除了四个三角形及四个四边形。"
         }
       },
+      "review": {
+        "boundary_cases": "Simple cycles start at length three. Five distinct labels require base order at least five. Five balanced classes need at least fifteen vertices, excluding length three. At length four, the opposite position reverses weight and forces even class sizes, so five classes need at least twenty vertices.",
+        "correspondence": {
+          "conclusion": "Length five is feasible, and every feasible length is at least five.",
+          "correspondence": "Reindex the cycles by Fin 4 × Fin L and subtract n from the labels. The sign of the internal weight determines the cross-arc direction and its absolute value selects the base vertex. The signed sums of the original labels must agree at every active base vertex. Every feasible offset labeling gives an ornament on an edgeless base of the same order.",
+          "definitions": "Definitions 1.1–1.2 specify the consecutive labels and DDM weight. Definitions 1.4–1.5 specify the unshifted cross arcs, high labels and attachment count.",
+          "hypotheses": "Four disjoint cycles at common length L≥3, five distinct attachments, and a finite simple oriented base with consecutive DDM labeling.",
+          "reviewer": "site-review-SE7OSo12swFhXmqwxakQkctF8dPQzGeSGMfOmDVzfMA",
+          "scope": "Question 1.10 specialized to p=4 and s=5 at shift zero. Nearby results in Questions 1.9 and 1.11 optimize other quantities. Corollaries 2.3 and 2.9 address p=4 at s=3 and s=4.",
+          "source_statement": "Aceska, Lort, Ripperger and Wilcher, arXiv:2611.10196v1, §1.2, Question 1.10 at p=4 and s=5."
+        },
+        "dependencies": "The target imports Mathlib. For the fixed TrureTuring proof, exists_cycleLabelAt_iff_attachment connects the two feasibility predicates, and fourCycles_fiveNode_minimum supplies both sides of IsLeast.",
+        "domains": "All finite simple oriented bases with consecutive positive labels, and all common directed-cycle lengths L≥3. Integer offsets and signed weights retain the original label interval and full signed sums.",
+        "evidence": {
+          "audit_sha256": "9e74e66cf9c58d14e0b3323aaf6a38aa118aed9ad846f4e8a568bc97ecfa59a2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "06c3aa335bbc140f9020acb4232a66831c859529b4c5387c9ce2afeab1fa7b40"
+        },
+        "nonvacuity": "The edgeless base on labels 1 through 5 and four cyclic offset rows (1,3,2,6,4), (5,10,9,8,14), (7,13,12,11,16), and (15,19,18,20,17) give a 25-vertex oriented graph with 40 arcs. At each magnitude 1 through 5, both signed classes contain two vertices with actual label sum 31. Every vertex has weight zero.",
+        "preparer": "site-publication-68e03d074da3f47ef20567ac9239c182341ba3eb",
+        "reviewer": "site-review-SE7OSo12swFhXmqwxakQkctF8dPQzGeSGMfOmDVzfMA",
+        "source_sha256": "c56b7e9f089b8ec38f9a18be226b5ae33afcbf5754489624a557a740e676250e",
+        "target_digest": "0bbe20cf621f1d44e35c85f9c2b67365643c48270d0c8b95435b12e64c01bb12"
+      },
       "source": {
         "authors": [
           "Roza Aceska",
@@ -37,7 +61,7 @@
         "revision": "68e03d074da3f47ef20567ac9239c182341ba3eb",
         "sha256": "c56b7e9f089b8ec38f9a18be226b5ae33afcbf5754489624a557a740e676250e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0bbe20cf621f1d44e35c85f9c2b67365643c48270d0c8b95435b12e64c01bb12"
     }
   }
